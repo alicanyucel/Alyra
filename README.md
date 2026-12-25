@@ -1,6 +1,4 @@
-# Alyra
-Alyra Yerli Spa Angulara rakip yerli Spa Yerli Yazılım Türkçe Kaynak
-# AliTS Framework
+# Alyra Framework
 
 **Yeni nesil, bağımsız, TypeScript tabanlı frontend framework**
 
@@ -9,7 +7,7 @@ Alyra Yerli Spa Angulara rakip yerli Spa Yerli Yazılım Türkçe Kaynak
 
 ## 🌟 Vizyon
 
-AliTS, Angular'a güçlü bir alternatif oluşturmak amacıyla sıfırdan TypeScript ile geliştirilen açık kaynaklı bir frontend framework projesidir. Hedef; modern, modüler, güvenli, yüksek performanslı ve geliştirici dostu bir ekosistem oluşturmaktır.
+Alyra, Angular'a güçlü bir alternatif oluşturmak amacıyla sıfırdan TypeScript ile geliştirilen açık kaynaklı bir frontend framework projesidir. Hedef; modern, modüler, güvenli, yüksek performanslı ve geliştirici dostu bir ekosistem oluşturmaktır.
 
 **Not:** Bu README projenin hedeflenen kapsamını tanımlar. Aşağıdaki modüllerin tamamı henüz uygulanmış veya üretim ortamına hazır değildir. Angular'dan üstünlük iddiaları ancak karşılaştırmalı testlerle doğrulanabilir.
 
@@ -45,7 +43,7 @@ AliTS, Angular'a güçlü bir alternatif oluşturmak amacıyla sıfırdan TypeSc
 
 ## 📦 npm ekosistemi
 
-AliTS, standart ESM/TypeScript paketlerini kullanabilecek şekilde tasarlanacaktır. Hedeflenen entegrasyon örnekleri:
+Alyra, standart ESM/TypeScript paketlerini kullanabilecek şekilde tasarlanacaktır. Hedeflenen entegrasyon örnekleri:
 
 - **Kimlik ve API:** `jwt-decode`, `axios`, `rxjs`, `zod`, `yup`
 - **Bildirim:** `sweetalert2`, `toastr`
@@ -80,7 +78,7 @@ Bu özelliklerin kullanılabilirliği tarayıcıya, cihaza, güvenli bağlantıy
 ## 🏗️ Hedeflenen depo yapısı
 
 ```text
-alits-framework/
+alyra-framework/
 ├── packages/
 │   ├── core/
 │   ├── reactivity/
@@ -103,7 +101,7 @@ alits-framework/
 └── README.md
 ```
 
-Planlanan paket adları `@alits/core`, `@alits/router`, `@alits/http` gibi olacaktır. npm üzerinde ad uygunluğu henüz doğrulanmamıştır.
+Planlanan paket adları `@alyra/core`, `@alyra/router`, `@alyra/http` gibi olacaktır. npm üzerinde ad uygunluğu henüz doğrulanmamıştır.
 
 ## 🛣️ Geliştirme yol haritası
 
@@ -117,7 +115,7 @@ Planlanan paket adları `@alits/core`, `@alits/router`, `@alits/http` gibi olaca
 
 ## 📊 Başarı ölçütleri
 
-AliTS; Angular, React ve Vue ile eşdeğer senaryolarda şu başlıklarda karşılaştırılacaktır:
+Alyra; Angular, React ve Vue ile eşdeğer senaryolarda şu başlıklarda karşılaştırılacaktır:
 
 1. İlk render ve güncelleme süreleri
 2. Üretim bundle boyutu
@@ -133,7 +131,7 @@ AliTS; Angular, React ve Vue ile eşdeğer senaryolarda şu başlıklarda karş�
 
 Teletıp, teleradyoloji, ERP, CRM, e-ticaret, e-muhasebe, e-okul, e-randevu, e-reçete, e-imza, ödeme sistemleri, kurye ve lojistik, IoT, gerçek zamanlı mesajlaşma ve görüntülü görüşme uygulamaları.
 
-[TeleTip](https://github.com/alicanyucel/TeleTip), AliTS'in ileride gerçek uygulama gereksinimleriyle sınanması için örnek kullanım senaryolarından biri olarak değerlendirilmektedir.
+[TeleTip](https://github.com/alicanyucel/TeleTip), Alyra'in ileride gerçek uygulama gereksinimleriyle sınanması için örnek kullanım senaryolarından biri olarak değerlendirilmektedir.
 
 ## 👨‍💻 Geliştirici
 
@@ -141,7 +139,7 @@ Teletıp, teleradyoloji, ERP, CRM, e-ticaret, e-muhasebe, e-okul, e-randevu, e-r
 Bilgisayar Mühendisi / Yazılım Geliştirici  
 GitHub: https://github.com/alicanyucel
 
-**AliTS Framework, Ali Can Yücel tarafından geliştirilmektedir.**
+**Alyra Framework, Ali Can Yücel tarafından geliştirilmektedir.**
 
 ## 📄 Lisans
 
@@ -149,4 +147,4 @@ Lisans henüz belirlenmedi. Açık kaynak yayın öncesinde bir `LICENSE` dosyas
 
 ---
 
-**AliTS: TypeScript ile bağımsız, güçlü ve geleceğe dönük frontend geliştirme.**
+**Alyra: TypeScript ile bağımsız, güçlü ve geleceğe dönük frontend geliştirme.**
