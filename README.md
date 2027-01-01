@@ -47,6 +47,12 @@ Alyra, Angular'a güçlü bir alternatif oluşturmak amacıyla sıfırdan TypeSc
 
 ### npm üzerinden kurulum
 
+| Paket | Kullanım |
+| --- | --- |
+| `alyra-core` | Uygulamaya eklenen temel framework paketi |
+| `alyra-cli` | Terminalden proje/bileşen dosyası oluşturan araç |
+| Diğer `alyra-*` paketleri | İhtiyaç halinde uygulamaya eklenen modüller |
+
 Frameworkün tüm temel özelliklerini tek paket üzerinden kullanmak için:
 
 ```powershell
@@ -64,7 +70,6 @@ npm install alyra-state
 npm install alyra-auth
 npm install alyra-guards
 npm install alyra-i18n
-npm install alyra-cli
 ```
 
 İlk bileşen örneği:
