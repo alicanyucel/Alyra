@@ -1,24 +1,24 @@
-export { signal, computed, effect, batch, linkedSignal, resource } from "@alyra/reactivity";
-export { h, mount, renderNode, type AlyraChild, type AlyraNode } from "@alyra/renderer";
-export * from "@alyra/router";
-export * from "@alyra/forms";
-export * from "@alyra/http";
-export * from "@alyra/state";
-export * from "@alyra/auth";
-export * from "@alyra/common";
-export * from "@alyra/i18n";
-export * from "@alyra/enum";
-export * from "@alyra/guards";
-export * from "@alyra/animations";
-export * from "@alyra/platform-browser";
-export * from "@alyra/platform-server";
-export * from "@alyra/testing";
-export * from "@alyra/zoneless";
-export * from "@alyra/compiler";
-import { mount } from "@alyra/renderer";
-import { signal } from "@alyra/reactivity";
+export { signal, computed, effect, batch, linkedSignal, resource } from "alyra-reactivity";
+export { h, mount, renderNode, type AlyraChild, type AlyraNode } from "alyra-renderer";
+export * from "alyra-router";
+export * from "alyra-forms";
+export * from "alyra-http";
+export * from "alyra-state";
+export * from "alyra-auth";
+export * from "alyra-common";
+export * from "alyra-i18n";
+export * from "alyra-enum";
+export * from "alyra-guards";
+export * from "alyra-animations";
+export * from "alyra-platform-browser";
+export * from "alyra-platform-server";
+export * from "alyra-testing";
+export * from "alyra-zoneless";
+export * from "alyra-compiler";
+import { mount } from "alyra-renderer";
+import { signal } from "alyra-reactivity";
 
-export type AlyraComponent = () => import("@alyra/renderer").AlyraNode;
+export type AlyraComponent = () => import("alyra-renderer").AlyraNode;
 
 export interface StandaloneComponentOptions {
   selector: string;

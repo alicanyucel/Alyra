@@ -1,4 +1,4 @@
-import { computed, type Signal } from "@alyra/reactivity";
+import { computed, type Signal } from "alyra-reactivity";
 
 export type Pipe<T, R> = (value: T, ...args: unknown[]) => R;
 

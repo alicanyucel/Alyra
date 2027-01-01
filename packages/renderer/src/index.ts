@@ -1,4 +1,4 @@
-import { effect, type Signal } from "@alyra/reactivity";
+import { effect, type Signal } from "alyra-reactivity";
 
 export type AlyraChild = AlyraNode | string | number | Signal<unknown>;
 

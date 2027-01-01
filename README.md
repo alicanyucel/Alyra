@@ -45,6 +45,55 @@ Alyra, Angular'a güçlü bir alternatif oluşturmak amacıyla sıfırdan TypeSc
 
 ## 🚀 Kullanım
 
+### npm üzerinden kurulum
+
+Frameworkün tüm temel özelliklerini tek paket üzerinden kullanmak için:
+
+```powershell
+npm install alyra-core
+```
+
+İhtiyaç duyulan modülleri ayrı paket olarak da kurabilirsiniz:
+
+```powershell
+npm install alyra-reactivity
+npm install alyra-router
+npm install alyra-forms
+npm install alyra-http
+npm install alyra-state
+npm install alyra-auth
+npm install alyra-guards
+npm install alyra-i18n
+npm install alyra-cli
+```
+
+İlk bileşen örneği:
+
+```ts
+import { bootstrap, component, h, signal } from "alyra-core";
+
+export const Counter = component({
+  selector: "alyra-counter",
+  standalone: true
+}, () => {
+  const count = signal(0);
+
+  return h("button", {
+    type: "button",
+    onClick: () => count.update((value) => value + 1)
+  }, count);
+});
+
+bootstrap(Counter, "#app");
+```
+
+HTML hedef elementi:
+
+```html
+<div id="app"></div>
+<script type="module" src="/src/main.ts"></script>
+```
+
 ### Windows'ta projeyi ayağa kaldırma
 
 PowerShell veya Windows Terminal içinde proje klasörüne girin:
@@ -75,10 +124,14 @@ npx playwright install chromium
 | --- | --- |
 | `npm install` | Tüm workspace bağımlılıklarını yükler |
 | `npm run dev` | Paketleri derler ve Alyra demo/dokümantasyon sunucusunu başlatır |
-| `npm run build` | Tüm `@alyra/*` paketlerini ve örnek uygulamayı derler |
+| `npm run build` | Tüm `alyra-*` paketlerini ve örnek uygulamayı derler |
 | `npm test` | Vitest birim testlerini çalıştırır |
 | `npm run test:e2e` | Playwright E2E testlerini çalıştırır |
 | `npm run alyra -- generate component UserCard` | Standalone bileşen ve test dosyası üretir |
+| `npx alyra generate component UserCard` | Yayınlanan npm CLI ile Standalone bileşen üretir |
+| `npx alyra generate service User` | Yeni service dosyası üretir |
+| `npx alyra generate guard Auth` | Yeni route guard dosyası üretir |
+| `npx alyra generate interceptor Auth` | Yeni HTTP interceptor dosyası üretir |
 
 ### Üretim derlemesi
 
@@ -118,10 +171,10 @@ npm test
 
 ### İlk bileşen
 
-`@alyra/core` paketi frameworkün temel API'lerini dışa aktarır:
+`alyra-` paketi frameworkün temel API'lerini dışa aktarır:
 
 ```ts
-import { bootstrap, h, signal } from "@alyra/core";
+import { bootstrap, h, signal } from "alyra-core";
 
 function Counter() {
   const count = signal(0);
@@ -142,7 +195,7 @@ bootstrap(Counter, "#app");
 ### Zoneless değişiklik algılama
 
 ```ts
-import { ChangeDetector, provideZonelessChangeDetection } from "@alyra/core";
+import { ChangeDetector, provideZonelessChangeDetection } from "alyra-core";
 
 const detector = new ChangeDetector();
 detector.detectChanges(() => console.log("Güncellendi"));
@@ -161,7 +214,7 @@ import {
   output,
   resource,
   viewChild
-} from "@alyra/core";
+} from "alyra-core";
 ```
 
 `input`, `model`, `output`, `linkedSignal`, `resource`, `viewChild`, `inject`, `forwardRef`, `Injectable` ve `Component` API'leri bulunur.
@@ -169,7 +222,7 @@ import {
 ### Template compiler
 
 ```ts
-import { compile } from "@alyra/core";
+import { compile } from "alyra-core";
 
 const view = compile('<button (click)="save()" [disabled]="loading">{{ title }}</button>', {
   interpolate: (expression) => expression === "loading" ? false : "Kaydet",
@@ -182,7 +235,7 @@ Temel compiler artık interpolasyon, property/even binding, `*if`, `*for`, event
 ### SSR hydration
 
 ```ts
-import { createHydrationPayload, serializeHydrationPayload } from "@alyra/core";
+import { createHydrationPayload, serializeHydrationPayload } from "alyra-core";
 
 const payload = createHydrationPayload({ user: "Ali" }, "/");
 const script = serializeHydrationPayload(payload);
@@ -191,6 +244,25 @@ const script = serializeHydrationPayload(payload);
 Tarayıcı tarafında `hydrate()` sunucu tarafındaki işaretlenmiş DOM'u istemci bileşeniyle bağlar.
 
 ### Alyra CLI
+
+Yayınlanan CLI paketini geçici olarak çalıştırın:
+
+```powershell
+npx alyra generate component UserProfile
+npx alyra generate service User
+npx alyra generate guard Auth
+npx alyra generate interceptor Auth
+```
+
+CLI paketini global olarak kurmak için:
+
+```powershell
+npm install -g alyra-cli
+alyra generate component UserProfile
+alyra generate service User
+alyra generate guard Auth
+alyra generate interceptor Auth
+```
 
 ```powershell
 npm run alyra -- generate component UserCard
@@ -234,7 +306,7 @@ npm run test:e2e
 ### Router guard örneği
 
 ```ts
-import { AuthGuard, AuthService, Router } from "@alyra/core";
+import { AuthGuard, AuthService, Router } from "alyra-core";
 
 const auth = new AuthService();
 const router = new Router();
@@ -251,7 +323,7 @@ router.configure([
 ### HTTP interceptor örneği
 
 ```ts
-import { authInterceptor, HttpClient, retryInterceptor } from "@alyra/core";
+import { authInterceptor, HttpClient, retryInterceptor } from "alyra-core";
 
 const http = new HttpClient([
   authInterceptor(() => localStorage.getItem("alyra.auth.token")),
@@ -268,7 +340,7 @@ const users = await http.get("/api/users", {
 ### Service ve dependency injection örneği
 
 ```ts
-import { HttpClient, Injectable, inject } from "@alyra/core";
+import { HttpClient, Injectable, inject } from "alyra-core";
 
 @Injectable({ providedIn: "root" })
 export class UserService {
@@ -293,7 +365,7 @@ HTML dosyanızda hedef elementi tanımlayın:
 ### Reaktivite
 
 ```ts
-import { computed, effect, signal } from "@alyra/core";
+import { computed, effect, signal } from "alyra-core";
 
 const fiyat = signal(100);
 const adet = signal(2);
@@ -316,7 +388,7 @@ adet.update((value) => value + 1);
 ### Bağımlılık enjeksiyonu
 
 ```ts
-import { Injector } from "@alyra/core";
+import { Injector } from "alyra-core";
 
 const token = Symbol("ApiBaseUrl");
 const injector = new Injector();
@@ -334,7 +406,7 @@ Detaylı örnek uygulama `examples/counter` klasöründe bulunur.
 ### Router
 
 ```ts
-import { Router } from "@alyra/core";
+import { Router } from "alyra-core";
 
 const router = new Router();
 router.configure([
@@ -350,7 +422,7 @@ await router.navigate("/user/42");
 ### Reactive Forms
 
 ```ts
-import { FormControl, FormGroup, Validators } from "@alyra/core";
+import { FormControl, FormGroup, Validators } from "alyra-core";
 
 const email = new FormControl("", [
   Validators.required(),
@@ -365,7 +437,7 @@ console.log(form.valid);
 ### HTTP ve Interceptor
 
 ```ts
-import { authInterceptor, HttpClient } from "@alyra/core";
+import { authInterceptor, HttpClient } from "alyra-core";
 
 const http = new HttpClient([
   authInterceptor(() => localStorage.getItem("alyra.auth.token"))
@@ -381,7 +453,7 @@ const users = await http.get<{ id: number; name: string }[]>("/api/users", {
 ### I18n, Pipe ve Enum
 
 ```ts
-import { CurrencyPipe, I18n, enumValues } from "@alyra/core";
+import { CurrencyPipe, I18n, enumValues } from "alyra-core";
 
 const i18n = new I18n();
 i18n.addLocale("tr-TR", { welcome: "Merhaba {{name}}" });
@@ -400,7 +472,7 @@ console.log(enumValues(Status));
 ### Standalone bileşen
 
 ```ts
-import { bootstrap, component, h, signal } from "@alyra/core";
+import { bootstrap, component, h, signal } from "alyra-core";
 
 export const Counter = component({
   selector: "alyra-counter",
@@ -422,7 +494,7 @@ npm test
 npm run test:e2e
 ```
 
-E2E testler `e2e/` klasöründe Playwright ile bulunur. Test harness, DOM testi için `@alyra/testing` paketiyle sunulur.
+E2E testler `e2e/` klasöründe Playwright ile bulunur. Test harness, DOM testi için `alyra-` paketiyle sunulur.
 
 Alyra, standart ESM/TypeScript paketlerini kullanabilecek şekilde tasarlanacaktır. Hedeflenen entegrasyon örnekleri:
 
@@ -482,7 +554,7 @@ alyra-framework/
 └── README.md
 ```
 
-Planlanan paket adları `@alyra/core`, `@alyra/router`, `@alyra/http` gibi olacaktır. npm üzerinde ad uygunluğu henüz doğrulanmamıştır.
+Planlanan paket adları `alyra-`, `alyra-`, `alyra-` gibi olacaktır. npm üzerinde ad uygunluğu henüz doğrulanmamıştır.
 
 ## 🛣️ Geliştirme yol haritası
 
@@ -521,6 +593,55 @@ Bilgisayar Mühendisi / Yazılım Geliştirici
 GitHub: https://github.com/alicanyucel
 
 **Alyra Framework, Ali Can Yücel tarafından geliştirilmektedir.**
+
+## 📦 npm yayını
+
+npm oturumunu açın:
+
+```powershell
+npm login
+npm whoami
+```
+
+npmjs üzerinde **Packages: Read and write** yetkisine sahip, `alyra-*` scope'unu
+kapsayan bir Granular Access Token oluşturun:
+
+```text
+https://www.npmjs.com/settings/alicanyucelankara06/tokens/granular-access-tokens/new
+```
+
+Token'ı komut satırına yazmadan PowerShell oturumuna geçici olarak aktarın:
+
+```powershell
+$secureToken = Read-Host "npm token" -AsSecureString
+$tokenPointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureToken)
+try {
+  $env:NPM_TOKEN = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($tokenPointer)
+} finally {
+  [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($tokenPointer)
+}
+```
+
+Ardından yayın scriptini kullanın:
+
+Tüm paketler için ön yayın kontrolü:
+
+```powershell
+npm run publish:dry-run
+npm run build
+npm test
+npm run typecheck
+```
+
+Kontroller başarılı olduktan sonra tüm `alyra-*` paketlerini yayınlayın:
+
+```powershell
+npm run publish:packages
+```
+
+Yayınlanan paketler `alyra-`, `alyra-`, `alyra-`, `alyra-`,
+`alyra-`, `alyra-`, `alyra-`, `alyra-` ve diğer modülleri içerir.
+Paketler yayınlanırken mevcut lisans bildirimine tabidir.
 
 ## 📄 Lisans
 

@@ -9,7 +9,7 @@ export async function generateComponent(name: string, directory = "src") {
   const kebab = toKebabCase(name);
   const folder = join(directory, kebab);
   await mkdir(folder, { recursive: true });
-  await writeFile(join(folder, `${kebab}.ts`), `import { component, h } from "@alyra/core";
+  await writeFile(join(folder, `${kebab}.ts`), `import { component, h } from "alyra-core";
 
 export const ${name} = component({ selector: "alyra-${kebab}", standalone: true }, () => {
   return h("section", {}, "${name}");
@@ -30,7 +30,7 @@ export async function generateService(name: string, directory = "src") {
   const kebab = toKebabCase(name);
   const folder = join(directory, "services");
   await mkdir(folder, { recursive: true });
-  await writeFile(join(folder, `${kebab}.service.ts`), `import { HttpClient, Injectable } from "@alyra/core";
+  await writeFile(join(folder, `${kebab}.service.ts`), `import { HttpClient, Injectable } from "alyra-core";
 
 @Injectable({ providedIn: "root" })
 export class ${name}Service {
@@ -48,7 +48,7 @@ export async function generateGuard(name: string, directory = "src") {
   const kebab = toKebabCase(name);
   const folder = join(directory, "guards");
   await mkdir(folder, { recursive: true });
-  await writeFile(join(folder, `${kebab}.guard.ts`), `import { AuthService, CanActivate } from "@alyra/core";
+  await writeFile(join(folder, `${kebab}.guard.ts`), `import { AuthService, CanActivate } from "alyra-core";
 
 export class ${name}Guard implements CanActivate {
   constructor(private readonly auth = new AuthService()) {}
@@ -65,7 +65,7 @@ export async function generateInterceptor(name: string, directory = "src") {
   const kebab = toKebabCase(name);
   const folder = join(directory, "interceptors");
   await mkdir(folder, { recursive: true });
-  await writeFile(join(folder, `${kebab}.interceptor.ts`), `import { HttpInterceptor } from "@alyra/core";
+  await writeFile(join(folder, `${kebab}.interceptor.ts`), `import { HttpInterceptor } from "alyra-core";
 
 export const ${name}Interceptor: HttpInterceptor = (request, next) => {
   const updatedRequest = new Request(request);

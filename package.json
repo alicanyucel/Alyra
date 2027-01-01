@@ -3,6 +3,14 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "description": "TypeScript tabanli bagimsiz frontend framework",
+  "author": "Ali Can Yucel",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/alicanyucel/Alyra",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alicanyucel/Alyra.git"
+  },
   "workspaces": [
     "packages/*",
     "examples/*"
@@ -11,7 +19,10 @@
     "build": "npm run build --workspaces --if-present",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "typecheck": "tsc -p examples/counter/tsconfig.json",
     "alyra": "node packages/cli/bin/alyra.js",
+    "publish:dry-run": "node scripts/publish-packages.mjs --dry-run",
+    "publish:packages": "node scripts/publish-packages.mjs",
     "dev": "npm run build && npm run dev --workspace=examples/counter"
   },
   "devDependencies": {

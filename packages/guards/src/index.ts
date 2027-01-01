@@ -1,5 +1,5 @@
-import { AuthService } from "@alyra/auth";
-import type { CanActivate, CanDeactivate } from "@alyra/router";
+import { AuthService } from "alyra-auth";
+import type { CanActivate, CanDeactivate } from "alyra-router";
 
 export class AuthGuard implements CanActivate {
   constructor(private readonly auth: AuthService) {}

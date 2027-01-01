@@ -1,4 +1,4 @@
-import { h, type AlyraNode } from "@alyra/renderer";
+import { h, type AlyraNode } from "alyra-renderer";
 
 export interface CompileOptions {
   interpolate?: (expression: string) => unknown;

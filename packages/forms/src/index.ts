@@ -1,4 +1,4 @@
-import { signal, type Signal } from "@alyra/reactivity";
+import { signal, type Signal } from "alyra-reactivity";
 
 export type Validator<T> = (value: T) => string | null;
 

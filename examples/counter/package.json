@@ -7,6 +7,6 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@alyra/core": "0.1.0"
+    "alyra-core": "0.1.0"
   }
 }

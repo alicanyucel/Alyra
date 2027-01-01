@@ -1,4 +1,4 @@
-import { signal } from "@alyra/reactivity";
+import { signal } from "alyra-reactivity";
 
 export type Translation = Record<string, string>;
 

@@ -1,4 +1,4 @@
-import { batch } from "@alyra/reactivity";
+import { batch } from "alyra-reactivity";
 
 export type ChangeListener = () => void;
 

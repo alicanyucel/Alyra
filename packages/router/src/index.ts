@@ -1,4 +1,4 @@
-import { signal, type Signal } from "@alyra/reactivity";
+import { signal, type Signal } from "alyra-reactivity";
 
 export interface Route {
   path: string;

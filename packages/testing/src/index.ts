@@ -1,4 +1,4 @@
-import { mount, type AlyraChild } from "@alyra/renderer";
+import { mount, type AlyraChild } from "alyra-renderer";
 
 export interface TestHarness {
   query(selector: string): Element | null;
