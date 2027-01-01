@@ -1,0 +1,1 @@
+{"name":"@alyra/guards","version":"0.1.0","type":"module","exports":{".":{"types":"./src/index.ts","import":"./src/index.ts"}},"scripts":{"build":"tsc -p tsconfig.json"},"dependencies":{"@alyra/auth":"0.1.0","@alyra/router":"0.1.0"},"files":["dist"]}

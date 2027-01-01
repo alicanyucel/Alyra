@@ -43,6 +43,387 @@ Alyra, Angular'a güçlü bir alternatif oluşturmak amacıyla sıfırdan TypeSc
 
 ## 📦 npm ekosistemi
 
+## 🚀 Kullanım
+
+### Windows'ta projeyi ayağa kaldırma
+
+PowerShell veya Windows Terminal içinde proje klasörüne girin:
+
+```powershell
+cd C:\Users\Ali Can\Desktop\alyra\Alyra
+npm install
+npm run dev
+```
+
+Geliştirme sunucusu başladıktan sonra tarayıcıdan örnek uygulama ve dokümantasyon sayfasını açın:
+
+```text
+http://localhost:5173
+```
+
+Geliştirme sunucusunu durdurmak için terminalde `Ctrl+C` tuşlarına basın.
+
+İlk kurulumda Chromium Playwright tarayıcısı da kurulu değilse E2E testler için:
+
+```powershell
+npx playwright install chromium
+```
+
+### Kullanılabilir npm komutları
+
+| Komut | İşlev |
+| --- | --- |
+| `npm install` | Tüm workspace bağımlılıklarını yükler |
+| `npm run dev` | Paketleri derler ve Alyra demo/dokümantasyon sunucusunu başlatır |
+| `npm run build` | Tüm `@alyra/*` paketlerini ve örnek uygulamayı derler |
+| `npm test` | Vitest birim testlerini çalıştırır |
+| `npm run test:e2e` | Playwright E2E testlerini çalıştırır |
+| `npm run alyra -- generate component UserCard` | Standalone bileşen ve test dosyası üretir |
+
+### Üretim derlemesi
+
+```powershell
+npm run build
+npm run dev --workspace=examples/counter
+```
+
+Üretim çıktıları:
+
+- `examples/counter/dist/` örnek dokümantasyon uygulaması
+- `packages/*/dist/` derlenen Alyra paketleri
+
+> Bu sürüm, README'deki modüllerin ilk uygulamasını içerir. Tam production/Angular API uyumluluğu zamanla test kapsamıyla genişletilecektir.
+
+Alyra'nın mevcut sürümü reactivity, sanal DOM benzeri `h()` düğümleri ve bağımlılık enjeksiyonu çekirdeğini içerir.
+
+### Kurulum ve çalıştırma
+
+```powershell
+cd Alyra
+npm install
+npm run dev
+```
+
+Örnek uygulama varsayılan olarak Vite geliştirme sunucusunda açılır. Üretim derlemesi için:
+
+```powershell
+npm run build
+```
+
+Testleri çalıştırmak için:
+
+```powershell
+npm test
+```
+
+### İlk bileşen
+
+`@alyra/core` paketi frameworkün temel API'lerini dışa aktarır:
+
+```ts
+import { bootstrap, h, signal } from "@alyra/core";
+
+function Counter() {
+  const count = signal(0);
+
+  return h("main", {},
+    h("h1", {}, "Alyra Sayaç"),
+    h("output", {}, count),
+    h("button", {
+      type: "button",
+      onClick: () => count.update((value) => value + 1)
+    }, "+")
+  );
+}
+
+bootstrap(Counter, "#app");
+```
+
+### Zoneless değişiklik algılama
+
+```ts
+import { ChangeDetector, provideZonelessChangeDetection } from "@alyra/core";
+
+const detector = new ChangeDetector();
+detector.detectChanges(() => console.log("Güncellendi"));
+detector.scheduleMicrotask();
+
+provideZonelessChangeDetection();
+```
+
+### Angular benzeri API yardımcıları
+
+```ts
+import {
+  Injectable,
+  linkedSignal,
+  model,
+  output,
+  resource,
+  viewChild
+} from "@alyra/core";
+```
+
+`input`, `model`, `output`, `linkedSignal`, `resource`, `viewChild`, `inject`, `forwardRef`, `Injectable` ve `Component` API'leri bulunur.
+
+### Template compiler
+
+```ts
+import { compile } from "@alyra/core";
+
+const view = compile('<button (click)="save()" [disabled]="loading">{{ title }}</button>', {
+  interpolate: (expression) => expression === "loading" ? false : "Kaydet",
+  evaluate: (expression, event) => console.log(expression, event)
+});
+```
+
+Temel compiler artık interpolasyon, property/even binding, `*if`, `*for`, event expression ve text node güncellemesini destekler.
+
+### SSR hydration
+
+```ts
+import { createHydrationPayload, serializeHydrationPayload } from "@alyra/core";
+
+const payload = createHydrationPayload({ user: "Ali" }, "/");
+const script = serializeHydrationPayload(payload);
+```
+
+Tarayıcı tarafında `hydrate()` sunucu tarafındaki işaretlenmiş DOM'u istemci bileşeniyle bağlar.
+
+### Alyra CLI
+
+```powershell
+npm run alyra -- generate component UserCard
+npm run alyra -- generate component ProductList
+npm run alyra -- generate service User
+npm run alyra -- generate guard Auth
+npm run alyra -- generate interceptor Auth
+```
+
+CLI, standalone bileşen dosyasını ve temel Vitest test dosyasını oluşturur.
+
+Angular CLI benzeri terminal örnekleri:
+
+```powershell
+# Yeni standalone bileşen
+npm run alyra -- generate component UserProfile
+
+# Yeni service
+npm run alyra -- generate service User
+
+# Yeni auth guard
+npm run alyra -- generate guard Auth
+
+# Yeni HTTP interceptor
+npm run alyra -- generate interceptor Auth
+
+# Geliştirme sunucusu
+npm run dev
+
+# Tüm paketleri derle
+npm run build
+
+# Birim testleri
+npm test
+
+# Playwright E2E testleri
+npx playwright install chromium
+npm run test:e2e
+```
+
+### Router guard örneği
+
+```ts
+import { AuthGuard, AuthService, Router } from "@alyra/core";
+
+const auth = new AuthService();
+const router = new Router();
+
+router.configure([
+  {
+    path: "/admin",
+    canActivate: [new AuthGuard(auth)],
+    component: () => h("h1", {}, "Admin")
+  }
+]);
+```
+
+### HTTP interceptor örneği
+
+```ts
+import { authInterceptor, HttpClient, retryInterceptor } from "@alyra/core";
+
+const http = new HttpClient([
+  authInterceptor(() => localStorage.getItem("alyra.auth.token")),
+  retryInterceptor(2)
+]);
+
+const users = await http.get("/api/users", {
+  cache: "memory",
+  retries: 2,
+  timeoutMs: 5000
+});
+```
+
+### Service ve dependency injection örneği
+
+```ts
+import { HttpClient, Injectable, inject } from "@alyra/core";
+
+@Injectable({ providedIn: "root" })
+export class UserService {
+  private readonly http = new HttpClient();
+
+  list() {
+    return this.http.get("/api/users");
+  }
+}
+
+const userService = inject(UserService);
+const users = await userService.list();
+```
+
+HTML dosyanızda hedef elementi tanımlayın:
+
+```html
+<div id="app"></div>
+<script type="module" src="/src/main.ts"></script>
+```
+
+### Reaktivite
+
+```ts
+import { computed, effect, signal } from "@alyra/core";
+
+const fiyat = signal(100);
+const adet = signal(2);
+const toplam = computed(() => fiyat.get() * adet.get());
+
+effect(() => {
+  console.log("Toplam:", toplam.get());
+});
+
+fiyat.set(125);
+adet.update((value) => value + 1);
+```
+
+- `signal(initialValue)` okunabilir ve güncellenebilir bir reaktif değer oluşturur.
+- `computed(() => value)` başka sinyallerden türetilmiş, yalnızca okunan bir değer oluşturur.
+- `effect(() => result)` bağımlılıkları değiştiğinde yeniden çalışır.
+- `batch(() => ...)` birden fazla güncellemeyi tek bir iş akışında toplar.
+- Bir bileşeni DOM'a bağlamak için `mount(vNode, target)` veya `bootstrap(component, target)` kullanılır.
+
+### Bağımlılık enjeksiyonu
+
+```ts
+import { Injector } from "@alyra/core";
+
+const token = Symbol("ApiBaseUrl");
+const injector = new Injector();
+
+injector.register({
+  provide: token,
+  useValue: "https://api.example.com"
+});
+
+const baseUrl = injector.get<string>(token);
+```
+
+Detaylı örnek uygulama `examples/counter` klasöründe bulunur.
+
+### Router
+
+```ts
+import { Router } from "@alyra/core";
+
+const router = new Router();
+router.configure([
+  { path: "/", component: () => ({ type: "main", props: {}, children: ["Ana sayfa"] }) },
+  { path: "/user/:id", canActivate: [() => true] }
+]);
+
+await router.navigate("/user/42");
+```
+
+`canActivate` ve `canDeactivate` fonksiyonları route guard olarak kullanılabilir.
+
+### Reactive Forms
+
+```ts
+import { FormControl, FormGroup, Validators } from "@alyra/core";
+
+const email = new FormControl("", [
+  Validators.required(),
+  Validators.email()
+]);
+
+const form = new FormGroup({ email });
+email.setValue("ali@example.com");
+console.log(form.valid);
+```
+
+### HTTP ve Interceptor
+
+```ts
+import { authInterceptor, HttpClient } from "@alyra/core";
+
+const http = new HttpClient([
+  authInterceptor(() => localStorage.getItem("alyra.auth.token"))
+]);
+
+const users = await http.get<{ id: number; name: string }[]>("/api/users", {
+  cache: "memory",
+  retries: 2,
+  timeoutMs: 5000
+});
+```
+
+### I18n, Pipe ve Enum
+
+```ts
+import { CurrencyPipe, I18n, enumValues } from "@alyra/core";
+
+const i18n = new I18n();
+i18n.addLocale("tr-TR", { welcome: "Merhaba {{name}}" });
+
+console.log(i18n.translate("welcome", { name: "Ali" }));
+console.log(CurrencyPipe(1250));
+
+enum Status {
+  Ready = "READY",
+  Done = "DONE"
+}
+
+console.log(enumValues(Status));
+```
+
+### Standalone bileşen
+
+```ts
+import { bootstrap, component, h, signal } from "@alyra/core";
+
+export const Counter = component({
+  selector: "alyra-counter",
+  standalone: true
+}, () => {
+  const count = signal(0);
+  return h("button", {
+    onClick: () => count.update((value) => value + 1)
+  }, count);
+});
+
+bootstrap(Counter, "#app");
+```
+
+### Unit ve E2E testler
+
+```powershell
+npm test
+npm run test:e2e
+```
+
+E2E testler `e2e/` klasöründe Playwright ile bulunur. Test harness, DOM testi için `@alyra/testing` paketiyle sunulur.
+
 Alyra, standart ESM/TypeScript paketlerini kullanabilecek şekilde tasarlanacaktır. Hedeflenen entegrasyon örnekleri:
 
 - **Kimlik ve API:** `jwt-decode`, `axios`, `rxjs`, `zod`, `yup`
